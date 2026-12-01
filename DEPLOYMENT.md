@@ -33,7 +33,7 @@ Les Deploy Previews et les déploiements de branche restent automatiquement non 
 | `RESEND_FROM_EMAIL` | recommandé | Expéditeur vérifié dans Resend, par exemple `Pridano Tech <contact@pridanotech.fr>`. La valeur par défaut `onboarding@resend.dev` ne livre qu'à l'adresse du compte Resend. |
 | `LEAD_NOTIFICATION_EMAIL` | non | Destinataire des demandes (par défaut `pridanotech@gmail.com`). Si vous créez une adresse sur le domaine (par exemple `contact@pridanotech.fr`), mettez-la ici et dans `brand.email`. |
 | `GROQ_API_KEY` | non | Active l'assistant IA du brief guidé. Sans clé, l'assistant fonctionne en mode local (qualification par règles). |
-| `GROQ_MODEL` | non | Modèle Groq (par défaut `llama-3.3-70b-versatile`) |
+| `GROQ_MODEL` | non | Modèle Groq (par défaut `openai/gpt-oss-120b`). L'ancien `llama-3.3-70b-versatile` est arrêté pour les comptes free/developer depuis le 16 août 2026. |
 
 ### Étapes
 

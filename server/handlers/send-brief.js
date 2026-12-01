@@ -43,13 +43,19 @@ function createSendBriefHandler(send = sendBriefEmail) {
         replyTo: submission.contact.email,
       });
 
-      console.log("[send-brief] email sent successfully:", result?.id || "no-id");
+      if (!result?.id) {
+        const error = new Error("MISSING_DELIVERY_ID");
+        error.code = "MISSING_DELIVERY_ID";
+        throw error;
+      }
+
+      console.log("[send-brief] email sent successfully:", result.id);
       if (submission.submissionId) delivered.set(submission.submissionId, Date.now());
 
       return json(200, {
         ok: true,
         message: "Le brief a bien été envoyé à notre équipe.",
-        emailId: result?.id || null,
+        emailId: result.id,
       });
     } catch (error) {
       if (error.code === "RESEND_API_KEY_MISSING" || error.message === "RESEND_API_KEY_MISSING") {

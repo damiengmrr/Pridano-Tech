@@ -25,6 +25,7 @@ async function handleHealth() {
   return json(200, {
     ok: true,
     groqConfigured: Boolean(config.groqApiKey),
+    groqModel: config.groqModel,
     quoteSubmissionConfigured: Boolean(config.resendApiKey),
     resendConfigured: Boolean(config.resendApiKey),
     port: config.port,

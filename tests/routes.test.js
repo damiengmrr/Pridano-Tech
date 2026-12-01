@@ -64,6 +64,9 @@ test('le formulaire de contact refuse une demande incomplète sans envoyer d’e
 test('le brief guidé expose ses routes et refuse un brief vide', async () => {
   const health = await fetch(`${origin}/api/health`);
   assert.equal(health.status, 200);
+  const healthPayload = await health.json();
+  assert.equal(healthPayload.groqModel, 'openai/gpt-oss-120b');
+  assert.equal(typeof healthPayload.groqConfigured, 'boolean');
   const res = await fetch(`${origin}/api/send-brief`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
   assert.equal(res.status, 400);
 });

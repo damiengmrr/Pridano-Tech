@@ -955,7 +955,7 @@ export function initPage() {
       }
 
       healthPill.innerHTML = payload.groqConfigured
-        ? `<i data-lucide="activity"></i> Assistant IA connecté`
+        ? `<i data-lucide="activity"></i> Assistant IA configuré`
         : `<i data-lucide="shield-check"></i> Assistant local`;
       if (window.PridanoApp?.refreshIcons) {
         window.PridanoApp.refreshIcons();

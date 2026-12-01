@@ -100,3 +100,10 @@ test('anti-doublon : un second envoi de la même demande n’envoie pas un secon
   assert.equal(other.statusCode, 200);
   assert.equal(sent, 2);
 });
+
+test('envoi : aucune confirmation sans identifiant de livraison', async () => {
+  const handler = createSendBriefHandler(async () => ({}));
+  const result = await handler({ body: submission({ submissionId: `sans-id-${Date.now()}` }), method: 'POST', path: '/api/send-brief' });
+  assert.equal(result.statusCode, 502);
+  assert.equal(JSON.parse(result.body).ok, false);
+});
