@@ -127,7 +127,7 @@ const pricing = [
   },
   /* Validé par les fondateurs le 3 novembre 2026. Affiché sur la carte « Landing page » du catalogue
      (site/data/catalog.js) ; n'apparaît pas dans la section « Combien coûte un site web ? ». */
-  { id: 'landing', label: 'Landing page', from: 490, href: '/contact?projet=site', perks: [] },
+  { id: 'landing', label: 'Landing page', from: 490, href: '/contact?projet=landing', perks: [] },
   /* E-commerce : validé par les fondateurs le 12 novembre 2026, après comparaison des prix du marché. */
   { id: 'boutique', label: 'Création de boutique', from: 1490, href: '/devis?besoins=e-commerce', perks: [] },
   { id: 'boutique-refonte', label: 'Refonte de boutique', from: 990, href: '/devis?besoins=e-commerce', perks: [] },
@@ -213,10 +213,15 @@ const projects = [
 /* Types de projet acceptés par /api/contact (server/handlers/contact.js). */
 const projectTypes = [
   ['site', 'Créer un site web'],
+  ['landing', 'Créer une landing page'],
+  ['e-commerce', 'Créer ou refondre une boutique en ligne'],
+  ['agent-ia', 'Mettre en place un agent IA'],
+  ['maintenance', 'Assurer la maintenance de mon site ou logiciel'],
   ['refonte', 'Refondre un site existant'],
   ['saas', 'Créer un SaaS ou un logiciel'],
   ['automatisation', 'Connecter ou automatiser des outils'],
   ['crm', 'Échanger sur Pridano'],
+  ['autre', 'Autre projet ou plusieurs besoins'],
 ];
 
 module.exports = { brand, expertises, method, softwareMethod, projects, projectTypes, pricing, pricingTax, pricingNote, maintenance, maintenanceNote, testimonials };
