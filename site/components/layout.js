@@ -58,7 +58,7 @@ function searchDialog() {
 }
 
 /* Action principale unique dans l’en-tête et le dock (sauf pages Contact et Devis guidé). */
-const defaultCta = { href: '/contact?projet=site', label: 'Démarrer un projet' };
+const defaultCta = { href: '/contact', label: 'Démarrer un projet' };
 
 /* Moyens de contact directs : n’apparaissent que s’ils sont renseignés dans brand.js. */
 function directContacts({ cls = '' } = {}) {
@@ -70,7 +70,7 @@ function directContacts({ cls = '' } = {}) {
 
 /*
  * Réseaux affichés dans le pied de page, lus dans brand.sameAs (le JSON-LD garde la liste complète).
- * LinkedIn : uniquement une page entreprise (/company/), pas le profil personnel (/in/).
+ * LinkedIn : page entreprise en priorité, sinon le profil officiel renseigné dans brand.sameAs.
  */
 const socialNetworks = [
   { label: 'Instagram', match: /^https:\/\/(www\.)?instagram\.com\/[^/?#]+/ },
@@ -79,7 +79,7 @@ const socialNetworks = [
 
 function socialLinks() {
   const items = socialNetworks.flatMap(({ label, match }) => {
-    const href = brand.sameAs.find((url) => match.test(url));
+    const href = brand.sameAs.find((url) => match.test(url)) || (label === 'LinkedIn' ? brand.sameAs.find((url) => /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[^/?#]+/.test(url)) : undefined);
     return href ? [`<li>${link({ href, label, track: `reseau:${label.toLowerCase()}` })}</li>`] : [];
   });
   return items.length ? `<ul class="footer-social" role="list">${items.join('')}</ul>` : '';
